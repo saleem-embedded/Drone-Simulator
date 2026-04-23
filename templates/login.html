@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Login — Drone Performance Calculator{% endblock %}
+{% block content %}
+<section class="auth-card">
+  <h1>Welcome back</h1>
+  <p class="muted">Log in to access your saved drone projects.</p>
+  <form method="POST" action="{{ url_for('login') }}" class="auth-form">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+    <label>
+      Email
+      <input type="email" name="email" required autocomplete="email" />
+    </label>
+    <label>
+      Password
+      <input type="password" name="password" required autocomplete="current-password" />
+    </label>
+    <label class="checkbox-row">
+      <input type="checkbox" name="remember" />
+      <span>Keep me signed in</span>
+    </label>
+    <button type="submit" class="btn-primary block">Log in</button>
+  </form>
+  <p class="auth-footer">
+    No account yet? <a href="{{ url_for('signup') }}">Create one free</a>.
+  </p>
+</section>
+{% endblock %}

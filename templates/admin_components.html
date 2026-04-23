@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}Component Database — Admin{% endblock %}
+{% block content %}
+<section class="admin">
+  <h1>Component database</h1>
+  <p class="muted">
+    These records live server-side. End users never see the raw spec sheet —
+    only the dropdown labels and the calculated results.
+  </p>
+
+  <h2>Add or update a component</h2>
+  <form method="POST" action="{{ url_for('admin_components') }}" class="comp-form">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+    <div class="grid3">
+      <label>Type
+        <select name="type" required>
+          <option value="motor">Motor</option>
+          <option value="esc">ESC</option>
+          <option value="battery">Battery</option>
+          <option value="prop">Propeller</option>
+          <option value="airframe">Airframe</option>
+        </select>
+      </label>
+      <label>Display name
+        <input type="text" name="name" required maxlength="160" />
+      </label>
+    </div>
+    <label>Specs (JSON)
+      <textarea name="spec_json" rows="6" required
+        placeholder='{"kv": 925, "max_power_w": 1100, "max_thrust_15in_g": 3500, "weight_g": 95}'></textarea>
+    </label>
+    <button type="submit" class="btn-primary">Save component</button>
+  </form>
+
+  <h2>Existing components</h2>
+  <table class="data-table">
+    <thead>
+      <tr><th>Type</th><th>Name</th><th>Specs</th><th></th></tr>
+    </thead>
+    <tbody>
+      {% for c in components %}
+      <tr>
+        <td><span class="badge-{{ c.type }}">{{ c.type }}</span></td>
+        <td>{{ c.name }}</td>
+        <td><code style="font-size:11px; color: var(--text-dim)">{{ c.spec_json }}</code></td>
+        <td>
+          <form method="POST" action="{{ url_for('admin_component_delete', cid=c.id) }}" style="display:inline">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+            <button type="submit" class="btn-link danger" onclick="return confirm('Delete {{ c.name }}?')">Delete</button>
+          </form>
+        </td>
+      </tr>
+      {% else %}
+      <tr><td colspan="4" class="muted">No components yet.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endblock %}

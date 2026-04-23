@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}{{ code }} — Drone Performance Calculator{% endblock %}
+{% block content %}
+<section class="error-page">
+  <h1>{{ code }}</h1>
+  <h2>{{ msg }}</h2>
+  <p class="muted">Try going back to the home page.</p>
+  <a href="{{ url_for('index') }}" class="btn-primary">Back to home</a>
+</section>
+{% endblock %}

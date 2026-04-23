@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Drone Performance Calculator — Professional Tool{% endblock %}
+{% block content %}
+<section class="hero">
+  <h1>Build drones that <span class="accent">don't burn out</span>.</h1>
+  <p class="lede">
+    Professional-grade performance calculator for multirotor drones.
+    Enter your motor, ESC, battery, and propeller, and get instant predictions
+    of current draw, ESC thermal load, max speed, flight time, and stability.
+  </p>
+  <div class="cta-row">
+    <a href="{{ url_for('signup') }}" class="btn-primary">Start free</a>
+    <a href="{{ url_for('login') }}" class="btn-secondary">Login</a>
+  </div>
+  <ul class="feature-list">
+    <li>✓ Server-side calculation engine — your data stays protected</li>
+    <li>✓ 30+ pre-loaded motors, ESCs, batteries, and propellers</li>
+    <li>✓ Save unlimited drone configurations</li>
+    <li>✓ Export branded PDF reports</li>
+    <li>✓ TWR stability advisor</li>
+    <li>✓ Failure diagnosis engine</li>
+  </ul>
+</section>
+
+<section class="who">
+  <h2>Built for serious drone builders</h2>
+  <div class="three-col">
+    <div>
+      <h3>FPV pilots</h3>
+      <p>Predict ESC and motor load before you fly. Stop burning hardware.</p>
+    </div>
+    <div>
+      <h3>Cinelifter operators</h3>
+      <p>Size your motors and battery for the camera payload.</p>
+    </div>
+    <div>
+      <h3>Engineering teams</h3>
+      <p>Document your design choices with branded PDF spec sheets.</p>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Sign up — Drone Performance Calculator{% endblock %}
+{% block content %}
+<section class="auth-card">
+  <h1>Create your free account</h1>
+  <p class="muted">Save unlimited drone configurations, export PDF reports, and access the full calculator.</p>
+  <form method="POST" action="{{ url_for('signup') }}" class="auth-form">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+    <label>
+      Name
+      <input type="text" name="name" required autocomplete="name" maxlength="80" />
+    </label>
+    <label>
+      Email
+      <input type="email" name="email" required autocomplete="email" />
+    </label>
+    <label>
+      Password (minimum 8 characters)
+      <input type="password" name="password" required minlength="8" autocomplete="new-password" />
+    </label>
+    <label>
+      Confirm password
+      <input type="password" name="password_confirm" required minlength="8" autocomplete="new-password" />
+    </label>
+    <button type="submit" class="btn-primary block">Create account</button>
+  </form>
+  <p class="auth-footer">
+    Already have an account? <a href="{{ url_for('login') }}">Log in</a>.
+  </p>
+  <p class="fineprint">
+    By creating an account you agree that calculation results are advisory and you remain responsible
+    for the safety of any hardware you build or fly.
+  </p>
+</section>
+{% endblock %}

@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard{% endblock %}
+{% block content %}
+<section class="admin">
+  <h1>Admin dashboard</h1>
+  <p class="muted">Welcome back, {{ current_user.name }}.</p>
+
+  <div class="stat-grid">
+    <div class="stat-card">
+      <div class="stat-num">{{ users|length }}</div>
+      <div class="stat-label">Total users</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">{{ users|selectattr('is_paid')|list|length }}</div>
+      <div class="stat-label">Paid users</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">{{ total_projects }}</div>
+      <div class="stat-label">Saved projects</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">{{ total_calcs }}</div>
+      <div class="stat-label">Calcs (total)</div>
+    </div>
+  </div>
+
+  <div class="admin-actions">
+    <a href="{{ url_for('admin_components') }}" class="btn-primary">Manage components</a>
+  </div>
+
+  <h2>Users</h2>
+  <table class="data-table">
+    <thead>
+      <tr><th>Email</th><th>Name</th><th>Joined</th><th>Last login</th><th>Calcs</th><th>Admin</th><th>Paid</th></tr>
+    </thead>
+    <tbody>
+      {% for u in users %}
+      <tr>
+        <td>{{ u.email }}</td>
+        <td>{{ u.name }}</td>
+        <td>{{ u.created_at.strftime('%Y-%m-%d') if u.created_at else '—' }}</td>
+        <td>{{ u.last_login.strftime('%Y-%m-%d %H:%M') if u.last_login else '—' }}</td>
+        <td>{{ u.calc_count or 0 }}</td>
+        <td>{{ 'Yes' if u.is_admin else '—' }}</td>
+        <td>{{ 'Yes' if u.is_paid else '—' }}</td>
+      </tr>
+      {% else %}
+      <tr><td colspan="7" class="muted">No users yet.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endblock %}
